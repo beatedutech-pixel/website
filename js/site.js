@@ -143,7 +143,7 @@ function flow(){ const r=$('#flow');if(!r)return;const D=[['Hire','SuccessFactor
 function media(){ const h=$('.mh');if(!h)return;
   const tc=$('#tc'),t0=performance.now();every(80,()=>{const t=(performance.now()-t0)/1000,p=n=>String(Math.floor(n)).padStart(2,'0');tc.textContent=`${p(t/60%60)}:${p(t%60)}:${p(t%1*25)}`});
   const m=$('.mega',h),v=$('.vf',h),fit=()=>{const sp=$$('span',m),two=innerWidth<=1080,wd=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};sp.forEach(e=>e.style.fontSize='');m.style.fontSize='100px';if(two){sp.forEach(e=>e.style.fontSize=100*innerWidth*.955/wd(e)+'px')}else m.style.fontSize=100*innerWidth/wd(m)+'px'};fonts.then(fit);on(window,'resize',fit);on(h,'pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;m.style.setProperty('--bx',30+x*40+'%');m.style.setProperty('--by',20+y*50+'%');v.style.transform=`translate(${e.clientX-r.left-v.offsetWidth/2}px,${e.clientY-r.top-v.offsetHeight/2}px)`});
-  const k=$('.kin div');if(k&&!calm){const f=raf(()=>{const r=k.parentNode.getBoundingClientRect();k.style.transform=`translateX(${-(innerHeight-r.top)*.75}px)`});on(window,'scroll',f,{passive:true});f()}
+  scenes();
   grade();reel();claps();feed() }
 function grade(){const g=$('.gw');if(!g)return;const pic=$('.pic',g),im=$('.af img',g),ti=$('.af i',g),wh=$('.whl',g),pk=$('#puck'),br=$('#br'),L={Teal:[186,.62,1.15,1.1],Golden:[38,.7,1.08,1.2],Neon:[305,.95,1.25,1.7],Noir:[0,0,1.45,0]};let a=186,d=.62,c=1.15,sa=1.1;
   const draw=()=>{pk.style.left=50+Math.cos((a-90)*Math.PI/180)*d*50+'%';pk.style.top=50+Math.sin((a-90)*Math.PI/180)*d*50+'%';pk.style.background=`hsl(${a} ${d*100}% 55%)`;ti.style.background=`hsl(${a} 95% 48%)`;ti.style.opacity=d*.8;im.style.filter=`contrast(${c}) saturate(${sa}) brightness(${br.value/100})`};
@@ -195,6 +195,30 @@ function covers(){$$('.cf').forEach(c=>{const u=$('ul',c),li=$$('li',u),n=$('.cf
   li.forEach((l,i)=>{on(l,'click',e=>{if(i!==k){e.preventDefault();e.stopPropagation();user=true;go(i)}},true);const a=$('a',l);if(a)on(a,'focus',()=>{if(i!==k&&a.matches(':focus-visible'))go(i)})});on(u,'pointerdown',()=>user=true);
   go(+c.dataset.start||0,false);draw();if(c.dataset.auto&&!calm){let v=false;const io=new IntersectionObserver(e=>v=e[0].isIntersecting,{threshold:.4});io.observe(c);off.push(()=>io.disconnect());every(3400,()=>{if(v&&!user&&!document.hidden)go(k+1)})}})}
 
+/* ---------- School of Media: scenes driven by the scroll ---------- */
+function scenes(){const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=t=>t*t*(3-2*t),all=$$('.pinx');if(calm)all.forEach(x=>x.classList.add('still'));
+  const jobs=[],near=(el,f)=>jobs.push(()=>{const r=el.getBoundingClientRect();if(r.bottom>-200&&r.top<innerHeight+200)f(r)}),pin=(s,f)=>{const el=$(s);if(el)near(el,r=>f(cl(-r.top/(r.height-innerHeight)),r))};
+  // moving words, two rows in opposite directions
+  const k=$$('.kin div');near($('.kin'),r=>{const t=innerHeight-r.top;k[0].style.transform=`translateX(${-t*.75}px)`;k[1].style.transform=`translateX(${-k[1].scrollWidth*.5+t*.75}px)`});
+  // page position as a video playhead
+  const pb=$('.play-bar'),pt=$('b',pb);jobs.push(()=>{const m=document.documentElement.scrollHeight-innerHeight,p=cl(scrollY/m),s=Math.round(p*60);pb.classList.toggle('on',scrollY>innerHeight*.9);pb.style.setProperty('--p',p);pt.textContent=`00:${String(s).padStart(2,'0')}`;pt.style.transform=`translateX(${p*(innerWidth-60)}px)`});
+  // into the camera screen: the picture inside the screen grows until it is the whole page
+  const fl=$('.fly'),bg=$('.bg',fl),lc=$('.lcd',fl),t1=$('h2',fl),t2=$('.on2',fl),st=$('.st',fl);const fly=p=>{const W=st.clientWidth,H=st.clientHeight,w=Math.max(W,H*1.778),h=w/1.778,B=[.14*w,.344*h,.253*w,.293*h],cx=B[0]+B[2]/2,cy=B[1]+B[3]/2,ox=cl(W/2-cx,W-w,0),oy=(H-h)/2,t=ez(cl((p-.1)/.68)),K=1.04*Math.max(W/B[2],H/B[3]),z=Math.pow(K,t),px=(cx+ox)*(1-t)+W/2*t,py=(cy+oy)*(1-t)+H/2*t,m=t*t*t*t;
+    bg.style.cssText=`width:${w}px;height:${h}px;transform:translate(${px-cx*z}px,${py-cy*z}px) scale(${z})`;const a=[px-B[2]*z/2,py-B[3]*z/2,B[2]*z,B[3]*z],F=[0,0,W,H],q=a.map((v,i)=>v+(F[i]-v)*m);lc.style.cssText=`left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px;rotate:${1-t}deg;--e:${t}`;t1.style.opacity=1-cl(p*4-.3);t1.style.transform=`translateX(${p*260}px)`;t2.style.opacity=cl((p-.8)*8)};if(calm)fly(0);else pin('.fly',fly);
+  // the grade wipes across by itself until someone takes hold of it
+  const cu=$('#cut'),pc=$('.gw .pic');let held=false;on(cu,'input',()=>held=true);if(!calm)near(pc,r=>{if(held)return;const v=88-66*ez(cl((innerHeight-r.top)/(innerHeight*1.15)));cu.value=v;pc.style.setProperty('--cut',v+'%')});
+  // script to screen
+  const s2=$('.s2s'),fr=$('.fr5',s2),pr=$('pre',fr),ly=$$('.fr5>div',s2),li=$$('li',s2),TX='INT. STUDIO - DAY\n\nTwo friends. Two microphones.\n\n          HOST\n     How did you start?\n\n          GUEST\n     With a phone and a\n     bad idea.\n\n          HOST\n     (laughing)\n     Start there.';
+  const s2s=p=>{const v=p*5;pr.textContent=TX.slice(0,Math.round(cl(v/.72+.12)*TX.length));let bar=0,bo=0;ly.forEach((l,i)=>{const x=ez(cl((v-(i+.8))/.5));l.style.setProperty('--x',x);if(x>0&&x<1){bar=x;bo=1}});fr.style.setProperty('--bar',bar);fr.style.setProperty('--bo',bo);$('.fin img',fr).style.transform=`scale(${1.1+cl((v-4)/1)*.35})`;const n=cl(Math.floor(v+.0-.05),0,4);li.forEach((l,i)=>l.classList.toggle('on',i===n))};if(calm)s2s(1);else pin('.s2s',s2s);
+  // the film roll
+  const ro=$('.strip'),fs=$$('li',ro),wv=$$('.x3 div i',ro),bl=$$('.x5 b',ro),co=$$('.x6 div i',ro);const draw=(q,i)=>{fs[i].style.setProperty('--q',q);if(i===2)wv.forEach((b,j)=>b.style.transform=`scaleY(${(.08+Math.abs(Math.sin(j*.55+q*15)*Math.sin(j*.21+q*9))*.92).toFixed(3)})`);if(i===4)bl.forEach((b,j)=>{const t=cl(q*1.25-j*.045),u=t*2.5,y=Math.abs(Math.cos(u*Math.PI))*Math.exp(-u*.5);b.style.left=10+t*80+'%';b.style.top=72-y*44+'%';b.style.opacity=1-j*.12});if(i===5)co.forEach((b,j)=>{const w=.35+.65*Math.abs(Math.sin(j*.32+q*5));b.style.background=`hsl(${j*30+q*140} ${Math.round(cl(q*1.6)*88)}% 54%)`;b.style.transform=`scaleY(${w})`})};
+  if(calm)fs.forEach((_,i)=>draw(.55,i));else pin('.roll',p=>{ro.style.transform=`translateX(${-p*(ro.offsetWidth-innerWidth)}px)`;fs.forEach((f,i)=>{const r=f.getBoundingClientRect();draw(cl((innerWidth-r.left)/(innerWidth+r.width)),i)})});
+  // the phone turns to face you, the posters stand up
+  const ph=$('.phn'),po=$$('.pst2');if(!calm){const pw=ph.parentNode;near(pw,r=>ph.style.setProperty('--s',ez(cl((innerHeight-r.top)/(innerHeight*.72)))));const ul=$('.now2 ul');near(ul,r=>po.forEach((x,i)=>{const s=ez(cl((innerHeight*(1-(innerWidth>900?i*.1:0))-r.top)/(innerHeight*.6)));x.style.setProperty('--s',s);x.classList.toggle('mv',s<1)}))}
+  // credits, then the iris opens on the enquiry form
+  const ps=$$('.crds p'),ir=$('.iris');if(!calm)pin('.crds',(p,r)=>{const a=cl((innerHeight-r.top)/r.height*1.0);ps.forEach((x,i)=>{const t=1-cl((p-.02-i*.09)/.24);x.style.transform=`translateX(${(i%2?1:-1)*t*t*60}vw)`;$('b',x).style.setProperty('--w',Math.round(100+800*(1-t)))});ir.style.clipPath=`circle(${ez(cl((p-.68)/.3))*75}% at 50% 50%)`});
+  const run=()=>jobs.forEach(f=>f()),f=raf(run);on(window,'scroll',f,{passive:true});on(window,'resize',f);run();fonts.then(run)}
+
 function centres(){const s=$('.seg');if(!s)return;on(s,'click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',s).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.ctr li').forEach(l=>l.hidden=b.dataset.g!=='all'&&l.dataset.g!==b.dataset.g)})}
 function lms(){const b=$('#lms');if(!b)return;if(C.LMS_URL){b.innerHTML=`<p class="lead">Taking you to the learning portal. If nothing happens, use the button.</p><div class="row" style="margin-top:26px"><a class="btn white" href="${esc(C.LMS_URL)}">Open the LMS</a></div>`;if(!framed)setTimeout(()=>location.href=C.LMS_URL,1400)}}
 
@@ -210,15 +234,24 @@ $('.mb').addEventListener('click',()=>{const o=hd.classList.toggle('open');$('.m
 document.addEventListener('click',e=>{const d=$('.nav details');if(d.open&&!hd.classList.contains('open')&&!e.target.closest('.nav details,.mb'))d.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('.nav details').open=false;if(hd.classList.contains('open'))$('.mb').click()}});
 
-/* ---------- moving between pages with the five-bar wipe ---------- */
-let cur=new URL(document.baseURI).pathname,busy=false;const bars=$('.bars'),wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+/* ---------- moving between pages: a pulse line crosses, swells to fill the screen, then parts ---------- */
+const wipe=(()=>{const el=$('.wipe'),pa=$('path',el),nm=$('b',el),N={'school-of-tech':['tech','Tech'],'school-of-finance':['finance','Finance'],'school-of-marketing':['marketing','Marketing'],'school-of-business':['business','Business'],'school-of-media':['media','Media'],placements:['','Placements'],careers:['','Careers'],contact:['','Contact'],lms:['','Student LMS'],index:['','Beat']};
+  const g=(x,c,w,h)=>h*Math.exp(-(((x-c)/w)**2)),e=x=>50-g(x,470,24,5)+g(x,520,16,4)-g(x,565,26,17)+g(x,618,24,12)-g(x,690,32,5),X=[];for(let x=0;x<=1200;x+=10)X.push(x);
+  const line=(d,to=1200,m=1)=>X.filter(x=>x<=to).map(x=>x+' '+(50+(e(x)-50)*m+d).toFixed(2)),band=(h,to)=>{const m=Math.max(.12,1-h/34),a=line(-h,to,1),b=line(h,to,m).reverse();return 'M'+a.join('L')+'L'+b.join('L')+'Z'},gap=h=>'M0 -2L1200 -2L'+line(-h).reverse().join('L')+'ZM0 102L1200 102L'+line(h).reverse().join('L')+'Z';
+  const run=(ms,f)=>new Promise(r=>{let on=true;const t0=performance.now(),tick=()=>{if(!on)return;f(Math.min(1,(performance.now()-t0)/ms));requestAnimationFrame(tick)};tick();setTimeout(()=>{on=false;f(1);r()},ms)});
+  const hold=ms=>new Promise(r=>setTimeout(r,ms)),reset=()=>{el.className='wipe';pa.setAttribute('d','')};
+  return{reset,async close(u){if(calm)return;const k=u.pathname.split('/').pop().replace('.html','')||'index',n=N[k]||['','Blog'];n[0]?el.dataset.s=n[0]:delete el.dataset.s;nm.textContent=n[1];el.className='wipe on';
+      await run(300,p=>pa.setAttribute('d',band(.35+p*.9,p*1210)));setTimeout(()=>el.classList.add('name'),240);await run(400,p=>pa.setAttribute('d',band(1.25+Math.pow(p,2.6)*72,1200)));await hold(260)},
+    async open(){if(calm)return;el.classList.add('open');await run(520,p=>pa.setAttribute('d',gap((1-Math.pow(1-p,2.4))*72)));reset()}}})();
+
+let cur=new URL(document.baseURI).pathname,busy=false;const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 async function go(url,push=true){ if(busy)return;busy=true;const u=new URL(url,BASE);
-  try{const got=fetch(u.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()});bars.className='bars in';document.documentElement.style.overflow='';
-    const [html]=await Promise.all([got,wait(620)]);const doc=new DOMParser().parseFromString(html,'text/html'),mn=$('main',doc);if(!mn)throw 0;
+  try{const got=fetch(u.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()});const shut=wipe.close(u);document.documentElement.style.overflow='';
+    const [html]=await Promise.all([got,shut]);const doc=new DOMParser().parseFromString(html,'text/html'),mn=$('main',doc);if(!mn)throw 0;
     off.forEach(f=>f());off=[];$('main').replaceWith(document.adoptNode(mn));document.title=doc.title;for(const k of['s','solid','page'])doc.body.dataset[k]?document.body.dataset[k]=doc.body.dataset[k]:delete document.body.dataset[k];
     cur=u.pathname;if(!framed&&push)history.pushState({},'',u.href);document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);init();const t=u.hash&&$(u.hash);if(t)t.scrollIntoView();document.documentElement.style.scrollBehavior='';
-    $('main').focus({preventScroll:true});bars.className='bars out';await wait(760);bars.className='bars';busy=false}
-  catch(e){busy=false;bars.className='bars';location.href=u.href} }
+    $('main').focus({preventScroll:true});await wipe.open();busy=false}
+  catch(e){busy=false;wipe.reset();location.href=u.href} }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;const h=a.getAttribute('href');
   if(h[0]==='#'){const t=$(h);if(t){e.preventDefault();hd.classList.contains('open')&&$('.mb').click();t.scrollIntoView();t.querySelector('input,button')?.focus({preventScroll:true})}return}
   if(/^[a-z]+:/i.test(h)||h.startsWith('//'))return;const u=new URL(h,BASE);e.preventDefault();$('.nav details').open=false;if(hd.classList.contains('open'))$('.mb').click();
