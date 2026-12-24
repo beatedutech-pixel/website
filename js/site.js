@@ -32,7 +32,7 @@ function ramp(el){
 /* ---------- home hero ---------- */
 function hero(){
   const h=$('.hero');if(!h)return; const ps=$$('.pn',h),now=$('.now',h),D=JSON.parse($('#hero-data').textContent);let i=0,stop=calm,hold=false;
-  const set=n=>{i=n;ps.forEach((p,j)=>{p.classList.toggle('on',j===n);p.setAttribute('aria-pressed',j===n)});const d=D[n];now.dataset.s=d.s;$('img',now).src='img/logo-'+d.s+'-white.svg';$('img',now).alt=d.n;$('p',now).textContent=d.t;const a=$('a',now);a.href=d.u;a.textContent='Enter '+d.n.replace('Beat ','')};
+  const set=n=>{i=n;ps.forEach((p,j)=>{p.classList.toggle('on',j===n);p.setAttribute('aria-pressed',j===n)});const d=D[n];if(!now)return;now.dataset.s=d.s;$('img',now).src='img/logo-'+d.s+'-white.svg';$('img',now).alt=d.n;$('p',now).textContent=d.t;const a=$('a',now);a.href=d.u;a.textContent='Enter '+d.n.replace('Beat ','')};
   ps.forEach((p,j)=>{on(p,'click',()=>{set(j);stop=true;lab()});on(p,'pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;set(j)}});on(p,'pointerleave',()=>hold=false)});
   const b=$('.pz',h),lab=()=>b.textContent=stop?'Play slides':'Pause slides';on(b,'click',()=>{stop=!stop;lab()});lab();
   every(4600,()=>{if(!stop&&!hold&&!document.hidden&&scrollY<innerHeight*.7)set((i+1)%ps.length)});
@@ -67,19 +67,19 @@ const P={
  InsightPro:{n:'SAP InsightPro',s:'business',u:'school-of-business.html',m:4,d:'SAP with data analysis, in 4 months.',tag:['erp','data'],bg:['com','mgt','work'],w:'You learn the SAP modules companies run on, then report on that data with SQL and Power BI.'},
  GrowthX:{n:'GrowthX AI',s:'marketing',u:'school-of-marketing.html',m:4,d:'Digital marketing with data analysis, in 4 months.',tag:['brand','data'],bg:['any','mgt','work','com','tech'],w:'You learn to run SEO and paid campaigns, and to read the analytics that show what worked.'},
  LaunchPad:{n:'LaunchPad AI',s:'tech',u:'school-of-tech.html',m:6,d:'Python full stack, digital marketing and Creator X, in 6 months.',tag:['build','brand','media'],bg:['tech','work','any'],w:'You learn to build an app, launch it and promote it with your own content.'},
- PeoplePro:{n:'PeoplePro AI',s:'business',u:'school-of-business.html',m:6,d:'HR management, SAP HR and data analysis, in 6 months.',tag:['people','erp','data'],bg:['mgt','com','any'],w:'You learn recruitment and payroll, run them in SuccessFactors, and report with HR dashboards.'},
+ PeoplePro:{n:'PeoplePro AI',s:'people',u:'school-of-people.html',m:6,d:'HR management, SAP HR and data analysis, in 6 months.',tag:['people','erp','data'],bg:['mgt','com','any'],w:'You learn recruitment and payroll, run them in SuccessFactors, and report with HR dashboards.'},
  DA:{n:'Data Analytics',s:'tech',u:'school-of-tech.html',m:4,d:'Excel, SQL, Power BI and Python for analysis, in 4 months.',tag:['data'],bg:['any','tech','com','mgt','work'],w:'You go deep on one skill that every industry now asks for.'},
  PY:{n:'Python Full Stack',s:'tech',u:'school-of-tech.html',m:6,d:'Front end, back end and databases, in 6 months.',tag:['build'],bg:['tech','any'],w:'You learn to design, code and deploy complete web applications.'},
  CX:{n:'CreatorX',s:'media',u:'school-of-media.html',m:3,d:'Content creation, video editing and AI video, in 3 months.',tag:['media','brand'],bg:['any','school','work'],w:'You shoot, edit and publish from the first weeks, and leave with a showreel.'},
  GA:{n:'Gulf Accounting',s:'finance',u:'school-of-finance.html',m:3,d:'GCC VAT and accounting practice, in 3 months.',tag:['money'],bg:['com','work'],w:'You learn the accounting and VAT work that Gulf employers hire for.'},
- HR:{n:'HR Management',s:'business',u:'school-of-business.html',m:6,d:'Recruitment, payroll and compliance, in 6 months.',tag:['people'],bg:['mgt','any','com'],w:'You learn the full employee life cycle, from hiring to exit.'},
- GHR:{n:'Global HR Management',s:'business',u:'school-of-business.html',m:3,d:'HR practice for multinational and Gulf workplaces, in 3 months.',tag:['people'],bg:['work','mgt'],w:'You learn how HR runs across countries, including UAE practice.'},
- HRA:{n:'HR Analytics',s:'business',u:'school-of-business.html',m:3,d:'Hiring, attrition and cost, measured and presented, in 3 months.',tag:['people','data'],bg:['mgt','work'],w:'You learn to answer people questions with data that managers trust.'},
+ HR:{n:'HR Management',s:'people',u:'school-of-people.html',m:6,d:'Recruitment, payroll and compliance, in 6 months.',tag:['people'],bg:['mgt','any','com'],w:'You learn the full employee life cycle, from hiring to exit.'},
+ GHR:{n:'Global HR Management',s:'people',u:'school-of-people.html',m:3,d:'HR practice for multinational and Gulf workplaces, in 3 months.',tag:['people'],bg:['work','mgt'],w:'You learn how HR runs across countries, including UAE practice.'},
+ HRA:{n:'HR Analytics',s:'people',u:'school-of-people.html',m:3,d:'Hiring, attrition and cost, measured and presented, in 3 months.',tag:['people','data'],bg:['mgt','work'],w:'You learn to answer people questions with data that managers trust.'},
  BBA:{n:'BBA in Entrepreneurship and Family Business',s:'business',u:'school-of-business.html',m:36,d:'A 3-year degree programme for class 12 students and pass-outs.',tag:['people','brand','money','build'],bg:['school'],w:'You can join straight after class 12 and build a real venture while you study.'}};
 const Q=[{q:'Where are you starting from?',k:'bg',max:1,o:[['school','Class 12'],['com','Commerce or accounting'],['mgt','BBA or MBA'],['tech','BCA, B.Tech or IT'],['any','Any other degree'],['work','Already working or running a business']]},
  {q:'What would you enjoy doing all day? Pick up to two.',k:'tag',max:2,o:[['money','Accounts, tax and money'],['data','Finding answers in data'],['build','Building apps and software'],['people','Hiring and looking after people'],['brand','Growing brands and campaigns'],['media','Shooting and editing video'],['erp','Running company systems like SAP']]},
  {q:'How long can you give it?',k:'m',max:1,o:[['4','Up to 4 months'],['6','Around 6 months'],['36','I want a degree']]}];
-const SN={tech:'School of Tech',finance:'School of Finance',marketing:'School of Marketing',business:'School of Business',media:'School of Media'};
+const SN={tech:'School of Tech',finance:'School of Finance',marketing:'School of Marketing',business:'School of Business',people:'School of People and Culture',media:'School of Media'};
 function finder(){
   const r=$('#fq');if(!r)return; let st=0,A={bg:[],tag:[],m:[]};
   const score=p=>{let s=0,h=p.tag.filter(t=>A.tag.includes(t)).length;s+=h*4+(h===A.tag.length?3:0)-(p.tag.length-h)*.9;if(p.bg.includes(A.bg[0]))s+=2;const m=+A.m[0];if(m===36)s+=p.m===36?30:0;else if(p.m===36)s-=40;else if(p.m<=m)s+=m===6&&p.m===6?3.4:1.5;else s-=3;return s};
@@ -107,7 +107,7 @@ function forms(){ $$('form.f').forEach(f=>{
   on(f,'input',e=>{e.target.closest('div').classList.remove('bad');store.set(K,JSON.stringify(Object.fromEntries(new FormData(f))))});
   on(f,'submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),bad=(n,b)=>{const el=f.elements[n];el.closest('div').classList.toggle('bad',b);el.setAttribute('aria-invalid',b);return b};
     const b=[bad('name',d.name.trim().length<2),bad('phone',d.phone.replace(/\D/g,'').length<8),bad('course',!d.course)];if(b.some(Boolean)){$('.bad input,.bad select',f).focus();return}
-    const msg=`Hi Beat, I would like to know more.\nName: ${d.name}\nPhone: ${d.phone}\nInterested in: ${d.course}\nMode: ${d.mode}${d.message?'\nMessage: '+d.message:''}`;
+    const msg=`Hi Beat, I would like to know more.\nName: ${d.name}\nPhone: ${d.phone}\nRight now: ${d.who||''}\nInterested in: ${d.course}\nMode: ${d.mode}${d.message?'\nMessage: '+d.message:''}`;
     const ok=$('.ok',f)||f.appendChild(Object.assign(document.createElement('div'),{className:'ok'}));ok.setAttribute('role','status');
     if(C.FORM_ENDPOINT){ok.textContent='Sending your enquiry…';try{const r=await fetch(C.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;ok.innerHTML='<strong>Enquiry sent.</strong> A career counsellor will call you back.';f.reset();store.set(K,'{}');return}catch(x){}}
     ok.innerHTML=`<strong>One step left, ${esc(d.name.trim().split(' ')[0])}.</strong> Your enquiry is written out and ready. Send it to our counsellors on WhatsApp, or call ${C.PHONE||''}.<div class="row"><a class="btn" href="${esc(wa(msg))}">Send on WhatsApp</a></div>`;$('a',ok).focus()})}) }
@@ -134,7 +134,7 @@ function pnl(){ const r=$('#pnl');if(!r)return;r.innerHTML=slider('rv','Sales th
 function ads(){ const r=$('#ads');if(!r)return;r.innerHTML=slider('bg','Ad budget',5000,100000,25000,1000)+slider('cp','Cost per click',3,40,12,1)+slider('cv','Visitors who enquire',1,20,6,1)+`<div class="hb" style="margin:6px 0 18px"></div><div class="out"><div><span>Cost per lead</span><div class="big" id="cl"></div></div><div style="max-width:30ch;align-self:end" id="ct" role="status"></div></div>`;
   const f=()=>{const b=+$('#bg').value,c=+$('#cp').value,v=+$('#cv').value,k=b/c,l=k*v/100;$('[data-o=bg]').textContent=inr(b);$('[data-o=cp]').textContent=inr(c);$('[data-o=cv]').textContent=v+'%';const L=x=>Math.max(1,Math.log10(Math.max(1.1,x))/Math.log10(34000)*100);$('.hb',r).innerHTML=[['Clicks',k],['Leads',l]].map(q=>`<div><span>${q[0]}</span><i style="width:${L(q[1])}%"></i><b>${Math.round(q[1]).toLocaleString('en-IN')}</b></div>`).join('');$('#cl').textContent=inr(b/Math.max(l,.01));$('#ct').textContent=`Add one point to the enquiry rate and each lead costs ${inr(c/((v+1)/100))}. Often a better page beats a bigger budget.`};
   on(r,'input',f);f() }
-function flow(){ const r=$('#flow');if(!r)return;const D=[['Hire','SuccessFactors Recruiting','A manager raises a request. You post the job, shortlist and make the offer.','Time to hire'],['Onboard','Employee master data','The joiner gets a record, a position and a salary structure that every other step will use.','Joiners ready on day one'],['Pay','Payroll, PF and ESI','Attendance and salary meet here. You run payroll and work out statutory deductions.','Payroll errors per run'],['Post','SAP FICO','Salary cost lands in the ledger by cost centre, so finance and HR see the same figure.','Staff cost by department'],['Report','Power BI','Attrition, cost and hiring speed on one dashboard that a director can read in a minute.','Attrition rate']];
+function flow(){ const r=$('#flow');if(!r)return;const D=r.dataset.k==='business'?[['Order','SAP SD','A customer order comes in with prices, delivery dates and a credit check.','Order value'],['Buy','SAP MM','Stock runs low, so a purchase order goes to a vendor and the goods are received.','Stock on hand'],['Bill','SAP SD and FI','The delivery is invoiced and the amount lands in the customer account.','Days to invoice'],['Post','SAP FICO','Revenue and cost land in the ledger by profit centre.','Profit by product line'],['Report','Power BI','Sales, stock and margin on one dashboard that a director can read in a minute.','Gross margin']]:[['Hire','SuccessFactors Recruiting','A manager raises a request. You post the job, shortlist and make the offer.','Time to hire'],['Onboard','Employee master data','The joiner gets a record, a position and a salary structure that every other step will use.','Joiners ready on day one'],['Pay','Payroll, PF and ESI','Attendance and salary meet here. You run payroll and work out statutory deductions.','Payroll errors per run'],['Post','SAP FICO','Salary cost lands in the ledger by cost centre, so finance and HR see the same figure.','Staff cost by department'],['Report','Power BI','Attrition, cost and hiring speed on one dashboard that a director can read in a minute.','Attrition rate']];
   r.innerHTML=`<div class="flow">${D.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</div><div role="status"></div>`;
   const s=i=>{$$('button',r).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const d=D[i];$('[role=status]',r).innerHTML=`<h3 style="font-size:clamp(26px,3vw,44px);font-weight:${350+i*120}">${d[1]}</h3><p style="margin:14px 0 22px">${d[2]}</p><div class="out"><div><span>The number you own here</span><div style="font:700 24px/1.2 var(--disp);margin-top:4px">${d[3]}</div></div></div>`};
   on(r,'click',e=>{const b=e.target.closest('[data-i]');if(b)s(+b.dataset.i)});s(0) }
@@ -168,6 +168,12 @@ function feed(){const f=$('.feed');if(!f)return;const b=$$('.rls button',f),r=$$
   const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(f);b.forEach((x,i)=>on(x,'click',()=>go(i)));go(0);off.push(()=>{clearTimeout(t);io.disconnect()})}
 
 /* ---------- why Beat: ten shapes that rebuild themselves for each reason ---------- */
+function pres(){$$('.mapw').forEach(m=>{if(calm)m.classList.add('in');else seen(m,x=>x.classList.add('in'),{threshold:.25});$$('.pl3 li',m.parentNode).forEach(li=>{on(li,'pointerenter',()=>m.dataset.h=li.dataset.k);on(li,'pointerleave',()=>delete m.dataset.h);on(li,'focusin',()=>m.dataset.h=li.dataset.k)})})}
+function simtabs(){$$('.sims').forEach(x=>{const t=$$('[role=tab]',x),p=$$('.sp',x);const show=d=>{d.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')))};
+  const go=(n,f)=>{t.forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});p.forEach((d,i)=>{d.hidden=i!==n;if(i===n)show(d)});if(f)t[n].focus()};
+  t.forEach((b,i)=>{on(b,'click',()=>go(i));on(b,'keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go((i+d+t.length)%t.length,true)}})});if(t.length)t.forEach((b,i)=>b.tabIndex=i?-1:0);
+  if(calm)p.forEach(d=>d.classList.add('in'));else seen(x,()=>show(p.find(d=>!d.hidden)),{threshold:.2})})}
+function certs(){const l=$$('.cts li');if(!l.length)return;if(calm)return l.forEach(x=>x.classList.add('in'));seen(l,x=>x.classList.add('in'),{threshold:.3})}
 function why(){const w=$('.why2');if(!w)return;const st=$('.stage',w),sh=$$('i',st),li=$$('li',w),T='#2563ec',G='#00c92b',Y='#ffb300',R='#e11d43',M='#e6077e',P='#4d3593',W='#fff';
   // left, top, width, height (percent), corner radius (percent; 50 and over means round), colour, rotation
   const F=[
@@ -224,7 +230,7 @@ function lms(){const b=$('#lms');if(!b)return;if(C.LMS_URL){b.innerHTML=`<p clas
 
 /* ---------- page set-up ---------- */
 const fonts=Promise.race([document.fonts?document.fonts.load('700 20px Archivo').catch(()=>{}):0,new Promise(r=>setTimeout(r,900))]);
-function init(){ fonts.then(()=>$$('main h1:not(.plain),main h2:not(.plain)').forEach(ramp));hero();nums();why();tabs();covers();journey();finder();scrollers();forms();pixels();sql();pnl();ads();flow();media();centres();lms();head();
+function init(){ fonts.then(()=>$$('main h1:not(.plain),main h2:not(.plain)').forEach(ramp));hero();nums();pres();simtabs();certs();why();tabs();covers();journey();finder();scrollers();forms();pixels();sql();pnl();ads();flow();media();centres();lms();head();
   $$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa)) }
 const hd=$('.hd');let ly=0;
 function head(){hd.classList.remove('open','up');const s=document.body.dataset.solid==='1';hd.classList.toggle('solid',s||scrollY>60);$$('.nav>a,.drop a').forEach(a=>{new URL(a.href).pathname===cur&&!new URL(a.href).hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
@@ -235,23 +241,24 @@ document.addEventListener('click',e=>{const d=$('.nav details');if(d.open&&!hd.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('.nav details').open=false;if(hd.classList.contains('open'))$('.mb').click()}});
 
 /* ---------- moving between pages: a pulse line crosses, swells to fill the screen, then parts ---------- */
-const wipe=(()=>{const el=$('.wipe'),pa=$('path',el),nm=$('b',el),N={'school-of-tech':['tech','Tech'],'school-of-finance':['finance','Finance'],'school-of-marketing':['marketing','Marketing'],'school-of-business':['business','Business'],'school-of-media':['media','Media'],placements:['','Placements'],careers:['','Careers'],contact:['','Contact'],lms:['','Student LMS'],index:['','Beat']};
+const wipe=(()=>{const el=$('.wipe'),pa=$('path',el),lg=$('img',el)||el.appendChild(Object.assign(document.createElement('img'),{alt:''})),K=['tech','finance','marketing','business','people','media'];['beat',...K].forEach(k=>{const i=new Image();i.src='img/logo-'+k+'-white.svg'});
   const g=(x,c,w,h)=>h*Math.exp(-(((x-c)/w)**2)),e=x=>50-g(x,470,24,5)+g(x,520,16,4)-g(x,565,26,17)+g(x,618,24,12)-g(x,690,32,5),X=[];for(let x=0;x<=1200;x+=10)X.push(x);
   const line=(d,to=1200,m=1)=>X.filter(x=>x<=to).map(x=>x+' '+(50+(e(x)-50)*m+d).toFixed(2)),band=(h,to)=>{const m=Math.max(.12,1-h/34),a=line(-h,to,1),b=line(h,to,m).reverse();return 'M'+a.join('L')+'L'+b.join('L')+'Z'},gap=h=>'M0 -2L1200 -2L'+line(-h).reverse().join('L')+'ZM0 102L1200 102L'+line(h).reverse().join('L')+'Z';
   const run=(ms,f)=>new Promise(r=>{let on=true;const t0=performance.now(),tick=()=>{if(!on)return;f(Math.min(1,(performance.now()-t0)/ms));requestAnimationFrame(tick)};tick();setTimeout(()=>{on=false;f(1);r()},ms)});
   const hold=ms=>new Promise(r=>setTimeout(r,ms)),reset=()=>{el.className='wipe';pa.setAttribute('d','')};
-  return{reset,async close(u){if(calm)return;const k=u.pathname.split('/').pop().replace('.html','')||'index',n=N[k]||['','Blog'];n[0]?el.dataset.s=n[0]:delete el.dataset.s;nm.textContent=n[1];el.className='wipe on';
-      await run(300,p=>pa.setAttribute('d',band(.35+p*.9,p*1210)));setTimeout(()=>el.classList.add('name'),240);await run(400,p=>pa.setAttribute('d',band(1.25+Math.pow(p,2.6)*72,1200)));await hold(260)},
-    async open(){if(calm)return;el.classList.add('open');await run(520,p=>pa.setAttribute('d',gap((1-Math.pow(1-p,2.4))*72)));reset()}}})();
+  const key=u=>{const k=u.pathname.split('/').pop().replace('.html','').replace('school-of-','');return K.includes(k)?k:''},paint=s=>{s?el.dataset.s=s:delete el.dataset.s;lg.src='img/logo-'+(s||'beat')+'-white.svg'};
+  return{reset,key,cover(s){paint(s);el.className='wipe on name'+(calm?' calm':'');if(!calm)pa.setAttribute('d','M0 -2H1200V102H0Z')},async close(u){paint(key(u));if(calm){el.className='wipe on calm';await hold(30);el.classList.add('name');await hold(520);return}el.className='wipe on';
+      await run(300,p=>pa.setAttribute('d',band(.35+p*.9,p*1210)));setTimeout(()=>el.classList.add('name'),240);await run(400,p=>pa.setAttribute('d',band(1.25+Math.pow(p,2.6)*72,1200)));await hold(620)},
+    async open(){if(calm){el.classList.add('open');await hold(260);reset();return}el.classList.add('open');await run(520,p=>pa.setAttribute('d',gap((1-Math.pow(1-p,2.4))*72)));reset()}}})();
 
 let cur=new URL(document.baseURI).pathname,busy=false;const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 async function go(url,push=true){ if(busy)return;busy=true;const u=new URL(url,BASE);
-  try{const got=fetch(u.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()});const shut=wipe.close(u);document.documentElement.style.overflow='';
+  let shut=Promise.resolve();try{const got=fetch(u.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()});shut=wipe.close(u).catch(()=>{});document.documentElement.style.overflow='';
     const [html]=await Promise.all([got,shut]);const doc=new DOMParser().parseFromString(html,'text/html'),mn=$('main',doc);if(!mn)throw 0;
     off.forEach(f=>f());off=[];$('main').replaceWith(document.adoptNode(mn));document.title=doc.title;for(const k of['s','solid','page'])doc.body.dataset[k]?document.body.dataset[k]=doc.body.dataset[k]:delete document.body.dataset[k];
     cur=u.pathname;if(!framed&&push)history.pushState({},'',u.href);document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);init();const t=u.hash&&$(u.hash);if(t)t.scrollIntoView();document.documentElement.style.scrollBehavior='';
     $('main').focus({preventScroll:true});await wipe.open();busy=false}
-  catch(e){busy=false;wipe.reset();location.href=u.href} }
+  catch(e){await shut;store.set('beat-wipe',wipe.key(u)||'beat');busy=false;location.href=u.href} }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;const h=a.getAttribute('href');
   if(h[0]==='#'){const t=$(h);if(t){e.preventDefault();hd.classList.contains('open')&&$('.mb').click();t.scrollIntoView();t.querySelector('input,button')?.focus({preventScroll:true})}return}
   if(/^[a-z]+:/i.test(h)||h.startsWith('//'))return;const u=new URL(h,BASE);e.preventDefault();$('.nav details').open=false;if(hd.classList.contains('open'))$('.mb').click();
@@ -261,5 +268,5 @@ if(!framed)addEventListener('popstate',()=>go(location.href,false));
 /* ---------- opening animation, first visit only ---------- */
 const intro=$('.intro');
 if(intro&&!calm&&!store.get('beat-in')&&document.body.dataset.page==='home'){store.set('beat-in','1');intro.classList.add('on');document.documentElement.style.overflow='hidden';let d=false;const end=()=>{if(d)return;d=true;intro.classList.add('go');document.documentElement.style.overflow='';init();setTimeout(()=>intro.remove(),750)};intro.addEventListener('click',end);setTimeout(end,2100)}
-else{intro?.remove();init()}
+else{intro?.remove();const wk=store.get('beat-wipe');if(wk){store.set('beat-wipe','');wipe.cover(wk==='beat'?'':wk)}init();if(wk)setTimeout(()=>wipe.open(),350)}
 })();
