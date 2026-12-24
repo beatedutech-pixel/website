@@ -471,3 +471,11 @@ body:has(.f input:focus,.f textarea:focus) .fl{display:none}
 .bxroll li{list-style:none}.cmq .cts li b{color:#fff}.pres .ml.l{transform:translate(calc(-100% - 22px),-50%)}.pres .mpin .rg{r:10}
 @media(max-width:800px){.fnd{grid-template-columns:1fr;gap:24px}.fnd ul{justify-self:stretch;max-width:none}.cmq .cts li{width:220px}}
 .d-tz{stroke:var(--sun)}.pres .p-tz{--k:var(--sun)}.dots{clip-path:circle(0% at 50% 45%)}.mapw.in .dots{clip-path:circle(130% at 50% 45%)}.pres .mapw{max-width:860px}
+/* GCC labels and pins */
+.pres .ml.b{transform:translate(-50%,12px)}.pres .p-qa .rg,.pres .p-bh .rg,.pres .p-ae .rg,.pres .p-om .rg{display:none}.pres .p-qa .c,.pres .p-bh .c{r:5;stroke-width:4}
+.d-sa,.d-qa,.d-bh{stroke:var(--sun)}.pres .ml{font-size:clamp(11px,1.15vw,17px)}
+.pstrip li.on b{display:inline-flex;align-items:center;gap:8px;color:var(--sun)}.pstrip li.on b::before{content:"";width:9px;height:9px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 0 #2fd36b88;animation:livep 1.8s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 8px #2fd36b00}100%{box-shadow:0 0 0 0 #2fd36b00}}
+/* how you can learn, on school pages */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.modes span{padding:6px 12px;border:1px solid currentColor;border-radius:99px;font-size:13.5px;font-weight:600;opacity:.92}
+.pres .ml.tl{transform:translate(calc(-100% + 2px),-150%)}.pres .ml.tr{transform:translate(-2px,-150%)}.pres .p-sa .rg{display:none}
